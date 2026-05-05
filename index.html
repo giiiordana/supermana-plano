@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Marketing — Super Maná</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Lora:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde:        #3F5927;
+    --verde-medio:  #6C8654;
+    --verde-claro:  #98B280;
+    --verde-menta:  #C8DDB8;
+    --ambar:        #E07B1A;
+    --ambar-claro:  #F4A543;
+    --dourado:      #D4920A;
+    --preto-mana:   #1A1A18;
+    --cinza-escuro: #3D3D3A;
+    --cinza-medio:  #8A8A84;
+    --cinza-claro:  #F0EEE8;
+    --branco-mana:  #FAFAF7;
+    --shadow-suave:  0 2px 8px rgba(63,89,39,.12);
+    --shadow-media:  0 4px 16px rgba(63,89,39,.18);
+    --shadow-ambar:  0 4px 16px rgba(224,123,26,.30);
+    --shadow-funda:  0 8px 32px rgba(26,26,24,.24);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    background: var(--cinza-claro);
+    min-height: 100vh;
+    color: var(--cinza-escuro);
+  }
+
+  /* ── HEADER ── */
+  #app-header {
+    background: linear-gradient(135deg, var(--preto-mana) 0%, var(--verde) 55%, var(--verde-medio) 100%);
+    padding: 28px 24px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-funda);
+  }
+  #app-header .inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+  .header-label {
+    color: var(--ambar);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 4px;
+  }
+  .header-title {
+    color: var(--branco-mana);
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .header-slogan {
+    color: var(--verde-menta);
+    font-size: 12px;
+    margin-top: 5px;
+    font-family: 'Lora', Georgia, serif;
+    font-style: italic;
+  }
+  .header-right { text-align: right; }
+  .header-city {
+    color: var(--ambar-claro);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .header-modules-count {
+    color: var(--verde-claro);
+    font-size: 11px;
+    margin-top: 3px;
+  }
+
+  /* ── NAV ── */
+  #nav-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  #nav-bar::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.1);
+    color: var(--verde-menta);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    min-width: 62px;
+  }
+  .nav-btn.active {
+    background: var(--ambar);
+    color: var(--preto-mana);
+    border: none;
+    box-shadow: var(--shadow-ambar);
+  }
+  .nav-btn-icon { font-size: 14px; }
+
+  /* ── CONTENT ── */
+  #content-area {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+  #module-title {
+    color: var(--verde);
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+    border-bottom: 2px solid var(--ambar);
+    padding-bottom: 10px;
+    display: inline-block;
+  }
+
+  /* ── INSIGHT BOX ── */
+  .insight-box {
+    background: linear-gradient(135deg, var(--verde) 0%, var(--verde-medio) 100%);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    box-shadow: var(--shadow-media);
+  }
+  .insight-emoji { font-size: 22px; flex-shrink: 0; }
+  .insight-label {
+    color: var(--ambar-claro);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .insight-text {
+    color: var(--branco-mana);
+    font-size: 14px;
+    line-height: 1.65;
+    font-family: 'Lora', Georgia, serif;
+    font-style: italic;
+    opacity: 0.92;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--branco-mana);
+    border: 1px solid var(--verde-menta);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-suave);
+    margin-bottom: 16px;
+  }
+
+  /* ── SECTION HEADER (accordion button) ── */
+  .section-btn {
+    width: 100%;
+    background: var(--branco-mana);
+    color: var(--preto-mana);
+    border: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    letter-spacing: 0.01em;
+    transition: all 0.2s;
+  }
+  .section-btn.open {
+    color: var(--branco-mana);
+  }
+  .section-btn-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .chevron { font-size: 14px; opacity: 0.7; }
+
+  /* ── BADGE ── */
+  .badge {
+    border-radius: 4px;
+    padding: 2px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: inline-block;
+  }
+  .badge-pill {
+    border-radius: 40px;
+    padding: 4px 14px;
+    font-size: 12px;
+  }
+
+  /* ── ACCORDION BODY ── */
+  .accordion-body {
+    padding: 20px;
+    background: var(--cinza-claro);
+    display: none;
+  }
+  .accordion-body.open { display: block; }
+  .accordion-body ul {
+    margin: 0 0 16px 0;
+    padding: 0 0 0 20px;
+  }
+  .accordion-body li {
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--cinza-escuro);
+  }
+
+  /* ── IMPLICATION BOX ── */
+  .implication-box {
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+  .implication-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .implication-text { font-size: 13px; color: var(--cinza-escuro); }
+
+  /* ── STRATEGY BOX ── */
+  .strategy-box {
+    background: rgba(63,89,39,.07);
+    border: 1px solid var(--verde-menta);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+  .strategy-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--verde);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .strategy-text { font-size: 13px; color: var(--cinza-escuro); }
+
+  /* ── FORCE CARD ── */
+  .force-card { padding: 20px; }
+  .force-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .force-name-wrap { display: flex; gap: 10px; align-items: center; }
+  .force-icon { font-size: 22px; }
+  .force-name { font-weight: 700; font-size: 15px; color: var(--preto-mana); }
+  .force-analysis { font-size: 13px; color: var(--cinza-escuro); line-height: 1.65; margin-bottom: 14px; }
+
+  /* ── SWOT ── */
+  .swot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .swot-quad {
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: var(--shadow-suave);
+  }
+  .swot-quad-header {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .swot-quad-title {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+  .swot-quad ul { margin: 0; padding: 0 0 0 16px; }
+  .swot-quad li { font-size: 12px; color: var(--cinza-escuro); margin-bottom: 6px; line-height: 1.55; }
+  .cross-title {
+    color: var(--verde);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 800;
+    margin: 0 0 14px 0;
+  }
+  .cross-item {
+    margin-bottom: 14px;
+    background: var(--branco-mana);
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: var(--shadow-suave);
+  }
+  .cross-item-title {
+    font-weight: 800;
+    font-size: 11px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+  .cross-item ul { margin: 0; padding: 0 0 0 16px; }
+  .cross-item li { font-size: 13px; color: var(--cinza-escuro); margin-bottom: 7px; line-height: 1.6; }
+
+  /* ── JTBD ── */
+  .jtbd-card { padding: 20px; }
+  .jtbd-header { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+  .jtbd-emoji { font-size: 26px; }
+  .jtbd-job { font-weight: 700; font-size: 15px; margin-top: 8px; color: var(--preto-mana); line-height: 1.3; }
+  .jtbd-desc { font-size: 13px; color: var(--cinza-escuro); line-height: 1.65; margin-bottom: 14px; }
+  .how-box {
+    background: rgba(63,89,39,.07);
+    border: 1px solid var(--verde-menta);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .how-label { font-size: 11px; font-weight: 800; color: var(--verde); text-transform: uppercase; letter-spacing: 0.06em; }
+  .how-text { font-size: 13px; color: var(--cinza-escuro); }
+
+  /* ── POSITIONING ── */
+  .pos-card {
+    margin-bottom: 16px;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: var(--shadow-suave);
+  }
+  .pos-card.highlight {
+    background: linear-gradient(135deg, var(--verde) 0%, var(--verde-medio) 100%);
+    box-shadow: var(--shadow-media);
+  }
+  .pos-card.normal {
+    background: var(--branco-mana);
+    border: 1px solid var(--verde-menta);
+  }
+  .pos-card-header { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .pos-card-title {
+    font-weight: 800;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .pos-card.highlight .pos-card-title { color: var(--ambar-claro); }
+  .pos-card.normal .pos-card-title { color: var(--verde); }
+  .pos-card-text { font-size: 14px; line-height: 1.7; white-space: pre-line; }
+  .pos-card.highlight .pos-card-text {
+    color: var(--branco-mana);
+    font-family: 'Lora', Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+  }
+  .pos-card.normal .pos-card-text { color: var(--cinza-escuro); font-size: 14px; }
+
+  /* ── STRATEGY PILLARS ── */
+  .pillar-body {
+    background: var(--cinza-claro);
+    display: none;
+  }
+  .pillar-body.open { display: block; }
+  .pillar-point {
+    padding: 16px 20px;
+    font-size: 13px;
+    color: var(--cinza-escuro);
+    line-height: 1.65;
+  }
+  .pillar-point:not(:last-child) { border-bottom: 1px solid var(--verde-menta); }
+  .pillar-point:nth-child(odd) { background: var(--branco-mana); }
+  .pillar-point:nth-child(even) { background: var(--cinza-claro); }
+
+  /* ── 90 DAYS ── */
+  .phase-header {
+    border-radius: 12px 12px 0 0;
+    padding: 14px 20px;
+    box-shadow: var(--shadow-suave);
+  }
+  .phase-label { color: var(--branco-mana); font-weight: 800; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .phase-subtitle { color: var(--verde-menta); font-size: 12px; margin-top: 3px; }
+  .phase-body {
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    overflow: hidden;
+  }
+  .phase-action {
+    padding: 16px 20px;
+  }
+  .phase-action:not(:last-child) { border-bottom: 1px solid rgba(200,221,184,.5); }
+  .phase-action:nth-child(odd) { background: var(--branco-mana); }
+  .phase-action:nth-child(even) { background: var(--cinza-claro); }
+  .phase-action-text { font-weight: 700; font-size: 13px; color: var(--preto-mana); margin-bottom: 8px; line-height: 1.5; }
+  .phase-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tag {
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .tag-goal  { background: rgba(63,89,39,.1);   color: var(--verde); }
+  .tag-channel { background: rgba(224,123,26,.1); color: var(--ambar); }
+  .tag-resp  { background: rgba(138,138,132,.15); color: var(--cinza-escuro); }
+  .phase-metric { font-size: 11px; color: var(--cinza-medio); margin-top: 8px; }
+
+  /* ── DASHBOARD ── */
+  .metrics-cat-title {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .metrics-cat-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 800; }
+  .metrics-table { border: 1px solid var(--verde-menta); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-suave); margin-bottom: 28px; }
+  .metrics-thead {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    padding: 10px 16px;
+    gap: 8px;
+  }
+  .metrics-thead span { font-size: 10px; color: var(--branco-mana); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+  .metrics-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    padding: 12px 16px;
+    gap: 8px;
+    align-items: center;
+  }
+  .metrics-row:not(:last-child) { border-bottom: 1px solid rgba(200,221,184,.55); }
+  .metrics-row:nth-child(odd) { background: var(--branco-mana); }
+  .metrics-row:nth-child(even) { background: var(--cinza-claro); }
+  .m-name { font-size: 12px; font-weight: 600; color: var(--preto-mana); }
+  .m-target { font-size: 11px; font-weight: 700; color: var(--verde); }
+  .m-current { font-size: 11px; color: var(--cinza-medio); }
+  .m-freq, .m-owner { font-size: 11px; color: var(--cinza-escuro); }
+
+  /* ── PERSONAS ── */
+  .persona-card { margin-bottom: 28px; background: var(--branco-mana); border: 1px solid var(--verde-menta); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-media); }
+  .persona-header { padding: 24px; display: flex; gap: 16px; align-items: center; }
+  .persona-avatar { width: 64px; height: 64px; background: rgba(255,255,255,.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; }
+  .persona-role { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ambar-claro); }
+  .persona-name { font-size: 26px; font-weight: 900; line-height: 1.1; color: var(--branco-mana); }
+  .persona-meta { font-size: 12px; margin-top: 4px; color: var(--verde-menta); }
+  .persona-body { padding: 20px; }
+  .persona-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  .persona-info-item { background: var(--cinza-claro); border-radius: 8px; padding: 12px; border: 1px solid var(--verde-menta); }
+  .persona-info-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .persona-info-val { font-size: 12px; color: var(--cinza-escuro); line-height: 1.5; }
+  .persona-section-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+  .persona-values { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .persona-frustrations ul { margin: 0; padding: 0 0 0 18px; margin-bottom: 16px; }
+  .persona-frustrations li { font-size: 12px; color: var(--cinza-escuro); margin-bottom: 5px; line-height: 1.55; }
+  .persona-quote-box { border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .persona-quote-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ambar); margin-bottom: 8px; }
+  .persona-quote-text { font-size: 14px; color: var(--cinza-escuro); font-style: italic; font-weight: 600; font-family: 'Lora', Georgia, serif; line-height: 1.6; }
+  .jtbd-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .jtbd-mini { border-radius: 8px; padding: 12px; }
+  .jtbd-mini-icon { font-size: 18px; margin-bottom: 6px; }
+  .jtbd-mini-label { font-size: 10px; font-weight: 800; text-transform: uppercase; margin-bottom: 4px; }
+  .jtbd-mini-val { font-size: 11px; color: var(--cinza-escuro); line-height: 1.55; }
+
+  /* ── SYNTHESIS ── */
+  .synthesis-box { background: var(--cinza-claro); border-radius: 14px; padding: 24px; border: 1px solid var(--verde-menta); }
+  .synthesis-title { color: var(--verde); margin-bottom: 16px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.07em; font-weight: 800; }
+  .synthesis-item { margin-bottom: 14px; background: var(--branco-mana); border: 1px solid var(--verde-menta); border-radius: 10px; padding: 16px; box-shadow: var(--shadow-suave); }
+  .synthesis-item-title { font-weight: 800; color: var(--verde); font-size: 13px; margin-bottom: 8px; }
+  .synthesis-item-text { font-size: 13px; color: var(--cinza-escuro); line-height: 1.65; }
+
+  /* ── FOOTER ── */
+  #app-footer { background: var(--preto-mana); padding: 20px 24px; text-align: center; }
+  .footer-slogan { color: var(--cinza-medio); font-size: 11px; font-family: 'Lora', Georgia, serif; font-style: italic; }
+  .footer-info { color: var(--cinza-escuro); font-size: 10px; margin-top: 4px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  @media (max-width: 600px) {
+    .swot-grid { grid-template-columns: 1fr; }
+    .persona-info-grid { grid-template-columns: 1fr; }
+    .jtbd-grid { grid-template-columns: 1fr; }
+    .metrics-thead, .metrics-row { grid-template-columns: 2fr 1fr 1fr; }
+    .metrics-thead span:nth-child(4),
+    .metrics-thead span:nth-child(5),
+    .metrics-row .m-freq,
+    .metrics-row .m-owner { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header id="app-header">
+  <div class="inner">
+    <div class="header-top">
+      <div>
+        <div class="header-label">Plano de Marketing</div>
+        <div class="header-title">Super Maná</div>
+        <div class="header-slogan">Aqui é verde todos os dias</div>
+      </div>
+      <div class="header-right">
+        <div class="header-city">Itapuranga &amp; Uruaçu — GO</div>
+        <div class="header-modules-count">9 Módulos Estratégicos</div>
+      </div>
+    </div>
+    <div id="nav-bar">
+      <button class="nav-btn active" data-mod="1" onclick="setModule(1)"><span class="nav-btn-icon">🌐</span>PESTEL</button>
+      <button class="nav-btn" data-mod="2" onclick="setModule(2)"><span class="nav-btn-icon">⚔️</span>PORTER</button>
+      <button class="nav-btn" data-mod="3" onclick="setModule(3)"><span class="nav-btn-icon">🔲</span>SWOT</button>
+      <button class="nav-btn" data-mod="4" onclick="setModule(4)"><span class="nav-btn-icon">🎯</span>JTBD</button>
+      <button class="nav-btn" data-mod="5" onclick="setModule(5)"><span class="nav-btn-icon">💎</span>POSIC.</button>
+      <button class="nav-btn" data-mod="6" onclick="setModule(6)"><span class="nav-btn-icon">📡</span>ESTRAT.</button>
+      <button class="nav-btn" data-mod="7" onclick="setModule(7)"><span class="nav-btn-icon">📅</span>90 DIAS</button>
+      <button class="nav-btn" data-mod="8" onclick="setModule(8)"><span class="nav-btn-icon">📊</span>MÉTRICAS</button>
+      <button class="nav-btn" data-mod="9" onclick="setModule(9)"><span class="nav-btn-icon">👤</span>PERSONAS</button>
+    </div>
+  </div>
+</header>
+
+<main id="content-area">
+  <h2 id="module-title"></h2>
+  <div id="module-content"></div>
+</main>
+
+<footer id="app-footer">
+  <div class="footer-slogan">Verde que alimenta. Cuidado que acolhe.</div>
+  <div class="footer-info">supermana.com.br · Itapuranga &amp; Uruaçu — GO · 2025</div>
+</footer>
+
+<script>
+
+const C = {
+  verde:'#3F5927', verdeMedio:'#6C8654', verdeClaro:'#98B280', verdeMenta:'#C8DDB8',
+  ambar:'#E07B1A', ambarClaro:'#F4A543', dourado:'#D4920A',
+  pretoMana:'#1A1A18', cinzaEscuro:'#3D3D3A', cinzaMedio:'#8A8A84',
+  cinzaClaro:'#F0EEE8', brancoMana:'#FAFAF7'
+};
+
+const modules = [
+  {id:1,label:"PESTEL",   icon:"🌐",title:"Análise PESTEL — Super Maná"},
+  {id:2,label:"PORTER",  icon:"⚔️",title:"5 Forças de Porter — Super Maná"},
+  {id:3,label:"SWOT",    icon:"🔲",title:"SWOT Estratégica — Super Maná"},
+  {id:4,label:"JTBD",    icon:"🎯",title:"Jobs to Be Done — Super Maná"},
+  {id:5,label:"POSIC.",  icon:"💎",title:"Posicionamento e Proposta de Valor"},
+  {id:6,label:"ESTRAT.", icon:"📡",title:"Estratégia de Marketing Completa"},
+  {id:7,label:"90 DIAS", icon:"📅",title:"Plano de Ação — 90 Dias"},
+  {id:8,label:"MÉTRICAS",icon:"📊",title:"Dashboard de Métricas — Super Maná"},
+  {id:9,label:"PERSONAS",icon:"👤",title:"Personas — Super Maná"},
+];
+
+const data = {
+  1:{
+    insight:"O maior risco externo é a inflação corroendo o poder de compra do público B/C. A maior oportunidade é a tendência de valorização do fresco e saudável — exatamente onde o Maná já é forte. O foco aqui é entender o que o ambiente exige ou permite fazer em marketing.",
+    sections:[
+      {label:"P — Político",color:C.verde,impact:"Médio",trend:"Estável",
+       items:["Regulação de sorteios (Lei 5.768/71) exige habilitação na SEAE/MF para campanhas com prêmio acima de R$10.000 — verificar conformidade da campanha dos 15 anos antes de ampliar divulgação","Valorização da equipe como cultura de marca: em um mercado com alta rotatividade nos concorrentes, colaboradores felizes são o melhor conteúdo e o melhor atendimento"],
+       implication:"Ação de marketing: regularizar o sorteio dos 15 anos e comunicar a cultura de valorização da equipe como diferencial de marca — 'quem cuida das pessoas, cuida do cliente'."},
+      {label:"E — Econômico",color:C.verde,impact:"Alto",trend:"Pressão crescente",
+       items:["Inflação alimentar pressiona o bolso do público B/C — principal base do Maná. A percepção de 'caro' em Uruaçu precisa ser combatida com narrativa de valor, não de preço","Interior goiano tem economia estável (agronegócio, funcionalismo). A curva A existe e tem renda, mas precisa ser conquistada com experiência — não só produto"],
+       implication:"Ação de marketing: comunicar valor percebido (qualidade, frescor, menos desperdício) para o público B/C. Criar linha curada premium para capturar a curva A com margem superior."},
+      {label:"S — Social",color:C.verdeMedio,impact:"Alto",trend:"Oportunidade",
+       items:["Tendência de valorização de alimentos frescos e locais favorece diretamente o posicionamento do Maná — conteúdo de hortifruti tem alcance orgânico naturalmente alto","No interior goiano, confiança e proximidade valem mais do que preço. As ações sociais do Maná (cestas semanais) são capital de marca que nenhuma campanha paga substitui","Mulheres tomam a maioria das decisões de compra no supermercado — a persona feminina deve guiar tom, conteúdo e experiência na loja"],
+       implication:"Ação de marketing: tornar as doações semanais visíveis no digital. Criar série de conteúdo mostrando o impacto real na comunidade — autenticidade que gera engajamento orgânico."},
+      {label:"T — Tecnológico",color:C.verdeMedio,impact:"Alto",trend:"Aceleração",
+       items:["App próprio + WhatsApp Business são os dois canais de maior potencial imediato — subutilizados hoje. Ativar ambos é a ação de maior ROI no curto prazo","VR Software tem capacidade de segmentação por RFM (recência, frequência, valor) não explorada — base para campanhas personalizadas que aumentam recorrência","Google Meu Negócio é o canal de descoberta #1 para varejo local — gestão ativa de fotos, reviews e postagens gera tráfego gratuito e consistente"],
+       implication:"Ação de marketing: ativar segmentação no VR Software + criar régua de WhatsApp por cluster de cliente. Custo baixo, impacto alto e mensurável em 30 dias."},
+      {label:"A — Ambiental",color:C.verdeClaro,impact:"Médio",trend:"Crescente",
+       items:["As doações semanais de alimentos já posicionam o Maná como marca consciente — falta comunicar isso com intencionalidade","Frescor do hortifruti + baixo desperdício é simultaneamente um argumento ambiental e financeiro para o cliente"],
+       implication:"Ação de marketing: criar narrativa de sustentabilidade orgânica ('o que não vende, alimenta quem precisa') — diferencial que nenhum concorrente local tem."},
+      {label:"L — Legal",color:C.verdeClaro,impact:"Alto",trend:"Vigilância necessária",
+       items:["LGPD se aplica ao app, CRM e lista de WhatsApp — necessário consentimento claro do usuário para comunicação direta. Pré-requisito para escalar régua de relacionamento","Comunicação de preços e promoções deve seguir o CDC — evitar superlativos sem comprovação ('mais barato', 'menor preço') em anúncios pagos"],
+       implication:"Ação de marketing: incluir opt-in de LGPD no fluxo de cadastro do app e WhatsApp antes de escalar campanhas. Protege a marca e habilita comunicação legal em escala."}
+    ]
+  },
+  2:{
+    insight:"A força mais perigosa para o Super Maná não é a rivalidade direta, mas o poder dos fornecedores combinado com a margem de 3%. Qualquer aumento de custo sem volume ou mix premium corrói a viabilidade da expansão.",
+    forces:[
+      {name:"Rivalidade entre Concorrentes",level:"Alta",levelColor:"#C0392B",icon:"⚔️",analysis:"Em Itapuranga, o Smart Super Ávila tem duas unidades e maior capilaridade; o Super Lima pratica guerra de preços em itens de alto giro — táticas agressivas que forçam o Maná a competir em terreno desfavorável. Em Uruaçu, Malun, Morenta e Mega fragmentam o mercado. Rivalidade é alta, mas o Maná tem diferencial qualitativo real (hortifruti, atendimento) que os concorrentes não replicam facilmente.",strategic:"Não competir em preço de itens de alto giro (commodities). Dominar a narrativa de qualidade e experiência onde os concorrentes são fracos."},
+      {name:"Ameaça de Novos Entrantes",level:"Média",levelColor:C.ambar,icon:"🚪",analysis:"Redes regionais (ex: Pão de Açúcar, Atacadão, Assaí) têm apetite limitado por cidades com menos de 50 mil habitantes no curto prazo. Barreiras de entrada são razoáveis: capital de giro, relacionamentos com fornecedores, imóvel. Porém, o sucesso visível do Maná (15 anos, reputação) pode atrair franquias ou redes menores.",strategic:"Antecipar a expansão própria antes que concorrentes externos ocupem espaço. Marca forte é barreira de entrada."},
+      {name:"Poder de Barganha dos Fornecedores",level:"Alta",levelColor:"#C0392B",icon:"🏭",analysis:"Com margem de 3%, qualquer variação de custo do fornecedor é crítica. Fornecedores de perecíveis têm poder elevado (produtos com validade curta, logística especial). O volume de R$4,5M/mês dá alguma alavancagem, mas ainda insuficiente para negociar com grandes distribuidoras nas mesmas condições de redes regionais.",strategic:"Buscar fornecedores locais para hortifruti (menor custo logístico, maior frescor, narrativa de origem). Criar central de compras conjunta ou consórcio com outros supermercados não concorrentes."},
+      {name:"Poder de Barganha dos Clientes",level:"Média-Alta",levelColor:C.ambar,icon:"🛒",analysis:"Em cidades pequenas, o cliente tem poucas opções — o que reduz barganha. Mas a sensibilidade a preço é real, especialmente em Uruaçu, e a facilidade de trocar de supermercado é alta (tudo perto). A fidelidade atual está mais ancorada em hábito e conveniência do que em programa estruturado de relacionamento.",strategic:"Construir fidelização ativa via CRM e app. Clientes que se sentem reconhecidos têm poder de barganha reduzido — eles pagam para não mudar."},
+      {name:"Ameaça de Substitutos",level:"Média",levelColor:C.ambar,icon:"🔄",analysis:"Vendedores ambulantes na porta da loja concorrem diretamente com hortifruti (principal diferencial do Maná). Pizzarias e delivery disputam o jantar — parte do que seria vendido pelo Maná. Feiras livres têm apelo de preço e origem. Pet shop ao lado dispersa fluxo antes de chegar no supermercado.",strategic:"Combater ambulantes com visibilidade superior de preço e qualidade do hortifruti. Criar bundles para o jantar em família (opção anti-delivery)."}
+    ]
+  },
+  3:{
+    insight:"O cruzamento estratégico mais poderoso: usar o Maná Day (força) + crescimento do app (oportunidade) para criar um evento digital-físico que nenhum concorrente regional consegue replicar.",
+    quadrants:[
+      {title:"Forças",icon:"💪",color:C.verde,bg:C.verdeMenta,items:["Hortifruti reconhecido como melhor da cidade — diferencial percebido e concreto","Atendimento humanizado em mercado de alta rotatividade de colaboradores (concorrentes sofrem com isso)","Maná Day quase dobra faturamento do dia — evento com enorme potencial de escala","15 anos de reputação e vínculo comunitário consolidado","Ações sociais semanais (cestas) geram capital de confiança genuíno","App próprio — ativo raro para supermercado do interior","Equipe valorizada e bem treinada","Campanha dos 15 anos ativa (sorteio + viagem) com alto valor percebido"]},
+      {title:"Fraquezas",icon:"⚠️",color:"#7B1D1D",bg:"#FDECEA",items:["Ausência de padaria própria em Itapuranga — todos os concorrentes diretos têm","Percepção de preço elevado em Uruaçu — barreira de conversão real","Comunicação focada demais em promoção, pouco em diferenciais e narrativa de marca","Site supermana.com.br subutilizado — zero contribuição para SEO local","CRM (VR Software) sem exploração real de segmentação e automação","Setor de bebidas fraco em Itapuranga","Sem régua de relacionamento estruturada via WhatsApp","Tensão não resolvida entre posicionamento popular x sofisticado gera comunicação inconsistente"]},
+      {title:"Oportunidades",icon:"🚀",color:C.verde,bg:"#E8F5E9",items:["Crescimento do consumo de alimentos frescos e saudáveis favorece o posicionamento do Maná","Interior goiano com pouca oferta de experiência de compra premium — espaço inexplorado","WhatsApp como canal de venda direta com conversão alta para o perfil local","Google Meu Negócio com baixíssima concorrência de otimização entre supermercados locais","Maná Day como IP (Intellectual Property) — evento que pode ser franqueado ou replicado","Operação 24h pode capturar demanda noturna não atendida (trabalhadores, roteiro noturno)","Expansão para novas cidades com base em modelo de negócio comprovado","Conteúdo de hortifruti e vida saudável tem alto alcance orgânico nas redes"]},
+      {title:"Ameaças",icon:"🛡️",color:"#7B1D1D",bg:"#FFF3F3",items:["Super Lima pratica preço predatório em itens de alto giro — guerra de preços insustentável","Todos os concorrentes têm padaria — ponto de atração de tráfego que o Maná não tem","Inflação alimentar corrói o poder de compra do público B/C e pressiona percepção de preço","Concorrente externo (rede regional) pode entrar no mercado com vantagem de escala","Vendedores ambulantes de verduras na porta da loja corroem o principal diferencial do Maná","Rotatividade de equipe nos concorrentes pode 'contaminar' o Maná se não houver cultura forte"]}
+    ],
+    cross:[
+      {type:"SO — Ofensivo",color:C.verde,strategies:["Usar reputação do hortifruti + crescimento saudável para criar linha de conteúdo educativo (receitas, nutrição) que gere tráfego orgânico massivo","Escalar o Maná Day como evento de marca com transmissão ao vivo, pré-campanha digital e exclusividades de app — transformar em IP regional","Lançar campanha de WhatsApp segmentada por curva A/B/C usando VR Software para aumentar ticket médio e recorrência simultaneamente"]},
+      {type:"ST — Defensivo",color:"#7B1D1D",strategies:["Contra o Super Lima: nunca competir em preço de commodities. Comunicar o custo total (frescor, menos desperdício, qualidade) — preço total vs. preço unitário","Contra ausência de padaria: criar 'momento do café' diferenciado com produtos curados (pães artesanais de parceiros), posicionando como curadoria, não como padaria industrial","Contra ambulantes: criar 'vitrine de hortifruti' na entrada da loja com sinalização de origem e preço — torna a comparação favorável ao Maná"]},
+      {type:"WO — Desenvolvimento",color:C.verdeMedio,strategies:["Usar app + VR Software para criar programa de fidelidade simples: pontos por compra, resgate no Maná Day — ataca fraqueza de CRM e aproveita oportunidade digital","Reformular site como hub de SEO local: páginas de 'supermercado em Itapuranga', 'hortifruti Uruaçu', 'entrega de supermercado GO' — captura busca orgânica sem custo de mídia","Criar narrativa de posicionamento unificada que resolve a tensão popular/sofisticado: 'O melhor do campo, com a elegância de quem entende de qualidade'"]},
+      {type:"WT — Contingência",color:"#5C1A1A",strategies:["Contra guerra de preços do Super Lima: documentar e comunicar ativamente o custo real da troca — 'produto que estraga rápido custa mais caro no final'. Narrativa de valor total, não preço unitário","Estabelecer contratos de fornecimento de médio prazo para os 5 itens de maior giro — amortece pressão inflacionária e garante estabilidade de preço para o cliente","Documentar processos de atendimento e cultura do Maná para blindar a equipe contra tentativas de aliciamento por concorrentes e garantir consistência de experiência em qualquer expansão"]}
+    ]
+  },
+  4:{
+    insight:"O cliente não compra fruta — ele compra tranquilidade de saber que está alimentando bem a família. Quem entender isso primeiro, vence.",
+    jobs:[
+      {type:"Funcional",icon:"🛒",job:"Resolver a semana alimentar da família em uma parada",description:"O cliente quer sair do supermercado com tudo que precisa para os próximos 7 dias, sem precisar voltar ou complementar em outro lugar.",how:"Mix completo + frutas/verduras frescas + carnes de qualidade + produtos de conveniência. Comunicar a completude: 'Aqui você não esquece nada'."},
+      {type:"Funcional",icon:"⚡",job:"Economizar tempo em uma rotina já sobrecarregada",description:"Mães e trabalhadores não têm tempo a perder. Querem loja organizada, checkout rápido, app funcional, pedido pelo WhatsApp.",how:"App com lista de compras recorrente, pedido pelo WhatsApp com resposta em menos de 5 min, sinalização clara na loja, caixas expressos."},
+      {type:"Emocional",icon:"❤️",job:"Sentir que está cuidando bem da família",description:"Comprar no Maná ativa o senso de responsabilidade e afeto. O cliente não compra legumes — ele compra a sensação de ser um bom pai ou boa mãe.",how:"Comunicação que valorize o ato de cozinhar e cuidar. Conteúdo de receitas simples com ingredientes do Maná. 'O amor começa no ingrediente.'"},
+      {type:"Emocional",icon:"🌿",job:"Sentir-se fazendo escolhas saudáveis e conscientes",description:"A compra de hortifruti de qualidade é um ato de autoafirmação. O cliente curva A quer se sentir inteligente e responsável, não apenas satisfeito.",how:"Comunicar origem dos produtos, sinalizar itens orgânicos/naturais, criar seção de 'escolhas inteligentes' com curadoria de produtos de maior valor nutricional."},
+      {type:"Social",icon:"👑",job:"Ser visto como alguém que sabe comprar bem e vive bem",description:"Especialmente para o público curva A, ir ao Super Maná é um marcador social. 'Eu compro no Maná' comunica padrão de vida e discernimento.",how:"Ambiente impecável, embalagens elegantes, sacolas personalizadas de qualidade, linguagem visual sofisticada para a seção premium."},
+      {type:"Social",icon:"🤝",job:"Sentir-se parte de uma comunidade local que se orgulha de suas escolhas",description:"Em cidades pequenas, onde você compra define com que grupo você se identifica. O Maná já tem esse status — precisa reforçá-lo.",how:"Comunicar as ações sociais com transparência. Criar eventos comunitários além do Maná Day. Mostrar os rostos dos colaboradores locais."}
+    ]
+  },
+  5:{
+    insight:"A tensão entre 'acolhedor/popular' e 'sofisticado/exclusivo' não é um problema — é o posicionamento. O Super Maná é o supermercado que prova que qualidade de verdade é para todo mundo.",
+    sections:[
+      {title:"Posicionamento de Marca",icon:"🎯",highlight:false,content:"O Super Maná se posiciona como O Supermercado do Interior que tem Alma — onde a sofisticação não é distância, é cuidado. Não é o mais barato, mas é onde você tem certeza do que está levando pra casa. Para o público curva A: é o equivalente local da experiência Frutaria São Paulo — curadoria, frescor, apresentação. Para o público B/C: é o supermercado que te respeita, tem tudo que você precisa e não te faz sentir menos por onde você passa."},
+      {title:"Proposta de Valor Central",icon:"💎",highlight:true,content:'"No Super Maná, qualidade não é luxo — é respeito. Respeito pelo que você come, pela sua família e pela cidade onde vivemos juntos."'},
+      {title:"Território de Marca",icon:"🌿",highlight:false,content:"Frescor autêntico, Cuidado com o que importa, Orgulho local, Experiência que surpreende, Verde que alimenta de verdade. Cores: verde vivo + preto elegante (já existe no Maná Day — expandir para o dia a dia). Tipografia: bold e limpa para promoções; serifada e sofisticada para linha premium."},
+      {title:"Slogan: Evolução — Novas Propostas",icon:"✍️",highlight:false,content:"O slogan atual 'Aqui é verde todos os dias' tem DNA verdadeiro e merece evoluir, não ser abandonado. A evolução deve manter o verde (identidade visual + diferencial real), mas incorporar o acolhimento, o sensorial e o que o Maná agrega na vida das pessoas. Propostas:\n\n🌿 'Verde que alimenta. Cuidado que acolhe.' — une o diferencial do hortifruti com o calor do atendimento. Duas sensações em uma frase.\n\n🌱 'Aqui, o verde tem gosto de casa.' — sensorial e emocional. Verde que não é só produto — é pertencimento, é família, é rotina que conforta.\n\n🍃 'Fresco pra vida. Verde todos os dias.' — mantém o slogan original como âncora, adiciona 'fresco pra vida' como camada de significado: frescor do alimento + leveza de viver bem.\n\n💚 'Onde o verde vira bem-estar.' — transforma o produto em resultado. O cliente não compra hortifruti — compra saúde, disposição, cuidado com a família.\n\n🌾 'Tão fresco quanto o campo. Tão perto quanto um abraço.' — máximo de sensorialidade e acolhimento. Evoca cheiro, textura, temperatura. Para quem quer sentir antes de pensar.\n\nRECOMENDAÇÃO: Testar 'Verde que alimenta. Cuidado que acolhe.' e 'Aqui, o verde tem gosto de casa.' com o público real antes de decidir."},
+      {title:"Arquitetura de Mensagem",icon:"📐",highlight:false,content:"MENSAGEM PRINCIPAL: 'O melhor do campo, com o cuidado de quem entende.' | CURVA A: 'Experiência, frescor e curadoria que você merece — sem precisar sair da sua cidade.' | CLASSE B/C: 'Qualidade que cabe no seu dia a dia e na sua semana toda.' | DONAS DE CASA: 'Tudo o que sua família precisa, com a confiança de quem está aqui há 15 anos.'"}
+    ]
+  },
+  6:{
+    insight:"A estratégia vencedora do Maná não é volume de posts — é consistência de narrativa. Toda peça, todo post, toda mensagem de WhatsApp deve reforçar: qualidade, cuidado e orgulho local.",
+    pillars:[
+      {title:"6.1 Conteúdo Digital",icon:"📱",color:C.verde,points:["PILARES: (1) Frescor & Origem — hortifruti em destaque, fornecedores locais, bastidores da chegada dos produtos; (2) Receitas & Vida Prática — conteúdo utilitário de alto compartilhamento; (3) Promoções & Ofertas — limitado a 30% do volume total; (4) Comunidade & Orgulho Local — ações sociais, colaboradores, histórias da cidade; (5) Maná Day & Eventos — pré-campanha, bastidores, resultados","FREQUÊNCIA: 1 post no feed/dia + 3-5 stories/dia. Reels 3x/semana (receitas e bastidores têm melhor desempenho orgânico)","EQUILÍBRIO: 30% promoção / 40% conteúdo de valor / 30% marca e comunidade. A comunicação atual está ~70% promoção — precisa rebalancear","REELS: Bastidores da chegada do hortifruti, 'O que chegou hoje', receitas rápidas de 30s com ingredientes do Maná, colaboradores apresentando setores"]},
+      {title:"6.2 Tráfego Pago",icon:"📣",color:C.verde,points:["META ADS: Campanhas de awareness local (raio de 15km das lojas) para público 25-55 anos. Campanha de conversão para app (instalação + primeiro pedido). Remarketing para visitantes do site e engajadores de posts","GOOGLE ADS: Search para termos como 'supermercado Itapuranga', 'hortifruti Uruaçu', 'entrega supermercado'. Performance Max para Google Maps (alto impacto, baixo custo para varejo local)","ORÇAMENTO SUGERIDO: Iniciar com R$2.000-3.000/mês. Dividir 60% Meta / 40% Google. Escalar conforme ROAS","KPIs: Custo por visita na loja (offline conversion), Taxa de instalação de app, ROAS por campanha, Crescimento de seguidores qualificados"]},
+      {title:"6.3 CRM e Fidelização",icon:"🤝",color:C.verdeMedio,points:["VR SOFTWARE: Ativar segmentação RFM (Recência, Frequência, Valor). Clientes A = compraram nos últimos 30 dias, alta frequência, alto valor. Criar ação específica para cada cluster","RÉGUA DE WHATSAPP: (1) Boas-vindas + oferta de primeiro pedido no app; (2) Lembrete semanal com oferta personalizada por cluster; (3) Pré-Maná Day (3 dias antes) com acesso antecipado; (4) Aniversário do cliente com desconto exclusivo; (5) Win-back para inativos +45 dias","SEGMENTAÇÃO: Curva A = comunicação premium, experiência exclusiva, acesso VIP ao Maná Day. Curva B = promoções relevantes, comodidade, recorrência. Curva C = ativação de frequência, valor percebido","META +15% RECORRÊNCIA: Implementar carimbo digital (10 compras = desconto ou produto grátis) integrado ao app"]},
+      {title:"6.4 Estratégia de App",icon:"📲",color:C.verdeMedio,points:["ATIVAÇÃO: Campanha 'Baixe o app e ganhe R$10 na primeira compra'. QR Code nas sacolas e na loja. Divulgação pelos atendentes no caixa","RETENÇÃO: Push notifications segmentados (nunca genéricos). 'Olha o que chegou de fruta hoje!' funciona melhor que 'OFERTA IMPERDÍVEL'","MANÁ DAY NO APP: Criar acesso antecipado de 1h exclusivo para usuários do app. Possíveis extensões: (1) cupom especial só para quem está com o app instalado; (2) notificação VIP 24h antes com a prévia das ofertas; (3) seção secreta de 'combo do Maná Day' só visível no app; (4) sorteio exclusivo de brinde para usuários ativos do app no dia — essas camadas de exclusividade transformam o app em clube de vantagens, não só canal de compra","META +20%: Implementar lista de compras recorrente (cliente monta uma vez, repete com 1 clique). Reduz atrito e aumenta frequência de pedido"]},
+      {title:"6.5 Site e SEO Local",icon:"🌐",color:C.verdeClaro,points:["PRIORIDADE 1 — SEO LOCAL: Criar páginas otimizadas para: 'Supermercado em Itapuranga GO', 'Hortifruti Uruaçu GO', 'Delivery de supermercado Itapuranga'. Cada página com 500+ palavras, fotos reais, horários e Google Maps embutido","PRIORIDADE 2 — GOOGLE MEU NEGÓCIO: Responder TODOS os reviews (positivos e negativos) em até 24h. Postar atualização semanal com oferta ou novidade. Adicionar fotos do hortifruti toda semana — é o item mais pesquisado localmente","PRIORIDADE 3 — HUB DE CONTEÚDO: Blog simples com receitas e dicas de compra. Conteúdo que ranqueia no Google e gera tráfego orgânico de custo zero","PRIORIDADE 4 — CONVERSÃO: CTA claro para baixar app, falar no WhatsApp ou ver ofertas da semana. O site não pode ser só 'cartão de visita'"]},
+      {title:"6.6 Experiência na Loja",icon:"🏪",color:C.verdeClaro,points:["ENTRADA = PRIMEIRO IMPACTO: Hortifruti na entrada é o asset mais poderoso. Deve estar sempre impecável, bem iluminado e com sinalização de origem. 'Chegou hoje de [Fazenda X]' cria percepção de frescor inigualável","ILUMINAÇÃO: Investimento em iluminação de alimentos (luz quente para padaria/açougue, luz fria brilhante para hortifruti) retorna em conversão e percepção de qualidade","MANÁ DAY COMO EVENTO: Criar decoração especial (verde e preto), música ambiente diferente, degustações, colaboradores com uniforme especial. O dia deve ter uma experiência sensorial única que justifique a antecipação","COMUNICAÇÃO VISUAL: Sinalização que conta história, não só preço. 'Nosso hortifruti chega toda manhã da central em Goiânia' é mais poderoso que um cartaz de R$2,99/kg"]},
+      {title:"6.7 Expansão e 24h",icon:"🚀",color:C.verdeMenta,points:["PRÉ-REQUISITOS PARA EXPANSÃO: (1) Processos documentados e replicáveis; (2) Identidade de marca coesa em todas unidades; (3) CRM centralizado que reconhece cliente em qualquer loja; (4) App como principal canal — não depende de endereço físico; (5) Meta de R$6M/mês atingida consistentemente","POSICIONAMENTO 24H: Comunicar para público específico — trabalhadores noturnos, quem sai tarde do trabalho, quem prefere comprar sem fila. 'Quando a cidade dorme, o Maná cuida de você'","COMUNICAÇÃO DE EXPANSÃO: Lançar novas unidades como eventos, não como aberturas silenciosas. 'O Maná está chegando em [cidade]' — campanha teaser + lista de espera no WhatsApp + evento de inauguração","NOVA UNIDADE DEVE TER: Padaria própria (corrige fraqueza atual), iluminação premium desde o dia 1, layout planejado com experiência de marca desde a entrada"]}
+    ]
+  },
+  7:{
+    insight:"Os 30 primeiros dias são de fundação: sem base (CRM, site, WhatsApp estruturado), toda campanha futura vaza. Construir o alicerce antes de escalar. ⚠️ CAMPANHAS AON (Always On): as ações abaixo são a base permanente — campanhas que rodam o tempo todo, sem parar, formando o músculo de marketing do Maná.",
+    phases:[
+      {label:"FASE 1 — SEMANAS 1 a 4",subtitle:"Fundação: Arrumar a Casa + Ativar Campanhas AON",color:C.verde,
+       actions:[
+         {action:"Mapear e segmentar base de clientes no VR Software (curva A/B/C) — base de toda comunicação personalizada AON",goal:"+15% recorrência",channel:"CRM interno",resp:"Gestão + TI",metric:"Base segmentada com 3 clusters ativos"},
+         {action:"Criar lista de transmissão WhatsApp segmentada por perfil de compra — ponto de partida da régua AON de relacionamento",goal:"+10% fluxo",channel:"WhatsApp Business",resp:"Marketing",metric:"3 listas criadas, 1ª mensagem enviada"},
+         {action:"Otimizar Google Meu Negócio das 2 unidades (fotos, horários, respostas) — canal AON de descoberta orgânica",goal:"+20% engajamento digital",channel:"Google",resp:"Marketing",metric:"Rating ≥4.5 com +10 reviews novos"},
+         {action:"Criar 5 páginas de SEO local no site (supermana.com.br) — conteúdo AON que gera tráfego sem custo de mídia contínuo",goal:"Tráfego orgânico",channel:"Site",resp:"Marketing + Dev",metric:"5 páginas indexadas no Google"},
+         {action:"Definir os 5 pilares de conteúdo e calendário editorial recorrente — estrutura da produção AON de conteúdo",goal:"+20% engajamento",channel:"Instagram/Facebook",resp:"Marketing",metric:"Calendário aprovado e pré-agendado"},
+         {action:"Verificar conformidade legal do sorteio dos 15 anos (SEAE/MF)",goal:"Segurança jurídica",channel:"Jurídico",resp:"Gestão",metric:"Parecer legal obtido"}
+       ]},
+      {label:"FASE 2 — SEMANAS 5 a 8",subtitle:"Ativação: Ligar os Motores AON",color:C.verdeMedio,
+       actions:[
+         {action:"Lançar campanha 'Baixe o app e ganhe R$10' com QR Code nas sacolas e caixa — ativação AON contínua",goal:"+20% vendas app",channel:"App + Loja física",resp:"Marketing + Operações",metric:"+30% instalações no período"},
+         {action:"Iniciar tráfego pago Meta Ads para público local (raio 15km) — campanha AON de awareness e fluxo",goal:"+10% fluxo",channel:"Meta Ads",resp:"Agência",metric:"CPM <R$15, CTR >1,5%"},
+         {action:"Lançar série de Reels 'O que chegou hoje' — formato AON semanal de frescor e bastidores",goal:"+20% engajamento",channel:"Instagram",resp:"Marketing Interno",metric:"Média de 1.000 visualizações/reel"},
+         {action:"Implementar carimbo digital (10 compras = benefício) no app — mecânica AON de fidelização",goal:"+15% recorrência",channel:"App",resp:"TI + Marketing",metric:"Programa ativo com +500 participantes"},
+         {action:"Criar campanha de pré-Maná Day via WhatsApp (acesso antecipado para app users) — fluxo AON mensal",goal:"+20% vendas app + Maná Day",channel:"WhatsApp + App",resp:"Marketing",metric:"Aumento de 30% no faturamento do Maná Day vs mês anterior"},
+         {action:"Ativar régua AON de aniversário de clientes via VR Software + WhatsApp",goal:"+15% recorrência",channel:"CRM + WhatsApp",resp:"Marketing Interno",metric:"Taxa de abertura >40%"}
+       ]},
+      {label:"FASE 3 — SEMANAS 9 a 13",subtitle:"Escala: Amplificar o que Funciona + Base para Plano Sazonal",color:C.verdeClaro,
+       actions:[
+         {action:"Identificar os 20 produtos mais comprados pela curva A via CRM — criar kit/bundle curado (AON na loja e app)",goal:"+8% ticket médio",channel:"Loja + App",resp:"Gestão + Marketing",metric:"+R$5 no ticket médio"},
+         {action:"Lançar Google Ads Search para buscas locais — campanha AON de captura de demanda ativa",goal:"+10% fluxo",channel:"Google Ads",resp:"Agência",metric:"CPC <R$1,50, CTR >5%"},
+         {action:"Produzir mini-doc dos 15 anos do Maná (colaboradores, fundadores, comunidade)",goal:"Brand equity + engajamento",channel:"Instagram/YouTube/Site",resp:"Marketing Interno",metric:"+500 compartilhamentos orgânicos"},
+         {action:"Criar campanha AON de indicação: 'Trouxe um amigo, ganhou benefício'",goal:"+10% fluxo + novos clientes",channel:"WhatsApp + App",resp:"Marketing",metric:"+200 novos cadastros rastreáveis"},
+         {action:"Implementar sinalização de origem no hortifruti nas 2 lojas",goal:"Experiência + percepção de qualidade",channel:"Loja física",resp:"Operações",metric:"Pesquisa de satisfação com score >8/10"},
+         {action:"Revisar métricas dos 90 dias, consolidar campanhas AON rodando e elaborar 1º Plano Trimestral de Campanhas Sazonais",goal:"Todas as metas",channel:"Interno",resp:"Gestão + Marketing + Agência",metric:"Relatório AON + calendário sazonal Q2 aprovado"}
+       ]}
+    ]
+  },
+  8:{
+    insight:"Métrica sem responsável é intenção. Cada número precisa de um dono — alguém que acorda preocupado se o número não está onde deveria. Legenda: 🏠 Marketing Interno | 🏢 Agência | 📊 Marketing Geral (ambos) | 👔 Gestão",
+    categories:[
+      {title:"Negócio",icon:"💰",color:C.verde,metrics:[
+        {name:"Faturamento Total (2 lojas)",target:"R$ 6.000.000/mês",current:"R$ 4.500.000",frequency:"Semanal",owner:"👔 Gestão"},
+        {name:"Ticket Médio",target:"+8% (R$54)",current:"R$50",frequency:"Semanal",owner:"👔 Gestão"},
+        {name:"Fluxo de Clientes",target:"+10%",current:"Baseline a medir",frequency:"Diária",owner:"📊 Mkt Geral"},
+        {name:"Recorrência de Clientes",target:"+15%",current:"Baseline a medir",frequency:"Mensal",owner:"📊 Mkt Geral"}
+      ]},
+      {title:"Digital",icon:"📱",color:C.verdeMedio,metrics:[
+        {name:"Engajamento Instagram",target:"+20%",current:"Baseline atual",frequency:"Semanal",owner:"📊 Mkt Geral"},
+        {name:"Seguidores (IG + FB)",target:"+15%",current:"Baseline atual",frequency:"Mensal",owner:"📊 Mkt Geral"},
+        {name:"Vendas pelo App",target:"+20%",current:"Baseline atual",frequency:"Semanal",owner:"🏢 Agência"},
+        {name:"Taxa de conversão WhatsApp",target:">25%",current:"A medir",frequency:"Mensal",owner:"🏢 Agência"},
+        {name:"Tráfego Orgânico (site)",target:"+100% em 90 dias",current:"Quase zero",frequency:"Mensal",owner:"🏠 Mkt Interno"}
+      ]},
+      {title:"Marca e Experiência",icon:"⭐",color:C.verdeClaro,metrics:[
+        {name:"NPS (Net Promoter Score)",target:">70",current:"A medir",frequency:"Trimestral",owner:"👔 Gestão"},
+        {name:"Rating Google Meu Negócio",target:"≥4.6 estrelas",current:"A verificar",frequency:"Mensal",owner:"📊 Mkt Geral"},
+        {name:"Menções espontâneas (Instagram)",target:"+30%",current:"Baseline a medir",frequency:"Mensal",owner:"🏠 Mkt Interno"},
+        {name:"Faturamento Maná Day",target:"+20% vs baseline",current:"~2x dia normal",frequency:"Por evento",owner:"👔 Gestão + 📊 Mkt Geral"}
+      ]}
+    ]
+  },
+  9:{
+    insight:"Toda comunicação do Maná deve passar pelo filtro: 'Isso faz sentido para a Camila ou para o Ricardo?' Se não fizer para nenhum dos dois, provavelmente não deve existir.",
+    personas:[
+      {name:"Camila",role:"Persona 1 — Curva A Feminina",avatar:"👩‍💼",color:C.verde,
+       age:"38 anos",city:"Itapuranga-GO",status:"Casada, 2 filhos (7 e 11 anos)",
+       job:"Professora / Servidora pública",income:"~R$4.500/mês (renda familiar ~R$8.000)",
+       style:"Bem-vestida, prática. Gosta de qualidade sem ostentação.",
+       routine:"Compra 2x por semana (geralmente terça de manhã e sexta à tarde). Gasta em média R$180-R$250 por visita. Prioriza hortifruti, carnes e produtos para a lancheira dos filhos.",
+       values:["Frescor e qualidade visível","Ambiente limpo e organizado","Atendimento que a reconhece pelo nome","Promoções que fazem sentido para ela (não genéricas)"],
+       frustrations:["Loja bagunçada ou produto estragado na gôndola","Ser abordada com promoção que não tem nada a ver com o que compra","Fila longa no caixa quando está no horário de almoço"],
+       quote:'"Eu não ligo de pagar um pouco mais se eu sei que vai estar fresco e que vou ser bem atendida."',
+       jtbd:{functional:"Resolver a semana alimentar da família em uma visita, sem surpresas desagradáveis",emotional:"Sentir que está sendo uma boa mãe ao escolher ingredientes frescos e de qualidade",social:"Ser reconhecida como alguém que faz boas escolhas — inclusive onde compra"}},
+      {name:"Ricardo",role:"Persona 2 — Público Estratégico Masculino",avatar:"👨‍🔧",color:C.verdeMedio,
+       age:"45 anos",city:"Uruaçu-GO",status:"Casado, 3 filhos adultos",
+       job:"Pequeno empresário (posto de combustível)",income:"~R$12.000/mês",
+       style:"Simples, direto. Valoriza eficiência e não gosta de perder tempo.",
+       routine:"Compra 1x por semana (geralmente sábado de manhã, junto com a esposa). Ticket médio R$350-R$500. Compra em volume. Também faz compras avulsas no app quando precisa de algo específico rapidamente.",
+       values:["Estacionamento fácil","Checkout rápido","Preço justo percebido (não necessariamente o mais barato)","Variedade de bebidas e produtos de churrasco"],
+       frustrations:["Percepção de que o Maná é 'caro demais' comparado com Malun e Morenta","Setor de bebidas fraco (cerveja, destilados — compra para o bar do posto)","Não saber o que tem de oferta antes de ir"],
+       quote:'"Se o preço fosse mais claro e eu soubesse o que tem, eu comprava mais vezes por semana."',
+       jtbd:{functional:"Resolver compra semanal rápido, sem precisar voltar depois para complementar",emotional:"Sentir que está fazendo uma compra inteligente, não que está sendo enganado no preço",social:"Ser o cara que traz o melhor do churrasco para a família no fim de semana"}}
+    ],
+    synthesis:[
+      {title:"Principais diferenças",icon:"🔄",content:"Camila é movida por experiência, confiança e reconhecimento. Ricardo é movido por eficiência, valor percebido e conveniência. Camila já é fã — precisa ser ativada. Ricardo é cliente em risco de migrar para o concorrente que resolver a questão do preço."},
+      {title:"Como adaptar",icon:"🎯",content:"Para Camila: conteúdo de receitas, programa de fidelidade, push personalizado, experiência em loja. Para Ricardo: WhatsApp de oferta de bebidas/churrasco toda quinta-feira, app com lista recorrente, comunicação de valor (qualidade x preço) — não de desconto."},
+      {title:"Ponto de convergência",icon:"❤️",content:"Os dois querem sair do supermercado sentindo que fizeram a escolha certa. Isso é o coração da comunicação do Maná: não vender o menor preço, mas vender a tranquilidade e o orgulho de ter escolhido bem. 'Você fez a escolha certa.'"}
+    ]
+  }
+};
+
+
+// ── ACCORDION STATE ──────────────────────────────────────────────────────
+const btnColors = {};
+
+// ── HELPERS ──────────────────────────────────────────────────────────────
+function esc(s){
+  return String(s)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+
+function badge(text, color, light){
+  var bg  = light ? color+"22" : color;
+  var fg  = light ? color : "#FAFAF7";
+  var bdr = color + "55";
+  return "<span class=\"badge\" style=\"background:"+bg+";color:"+fg+";border:1px solid "+bdr+"\">"+esc(text)+"</span>";
+}
+
+function insightBox(text){
+  return "<div class=\"insight-box\"><span class=\"insight-emoji\">💡</span><div>"
+    +"<div class=\"insight-label\">Insight Principal</div>"
+    +"<div class=\"insight-text\">"+esc(text)+"</div>"
+    +"</div></div>";
+}
+
+function strategyBox(label, text){
+  return "<div class=\"strategy-box\">"
+    +"<span class=\"strategy-label\">"+esc(label)+"</span> "
+    +"<span class=\"strategy-text\">"+esc(text)+"</span>"
+    +"</div>";
+}
+
+function implicationBox(text, color){
+  return "<div class=\"implication-box\" style=\"background:"+color+"12;border:1px solid "+color+"33\">"
+    +"<span class=\"implication-label\" style=\"color:"+color+"\">Implicação Estratégica: </span>"
+    +"<span class=\"implication-text\">"+esc(text)+"</span>"
+    +"</div>";
+}
+
+// ── ACCORDION ────────────────────────────────────────────────────────────
+function toggleAccordion(btn, bodyId, color){
+  var body   = document.getElementById(bodyId);
+  var isOpen = body.classList.contains("open");
+
+  // Close all accordions of the same group (same prefix before last dash)
+  var prefix = bodyId.replace(/-[^-]+$/, "");
+  document.querySelectorAll("[id^=\""+prefix+"-\"]").forEach(function(b){
+    b.classList.remove("open");
+  });
+  // Reset all sibling buttons
+  if(btn.parentElement){
+    btn.parentElement.querySelectorAll(".section-btn").forEach(function(b){
+      b.classList.remove("open");
+      var saved = b.getAttribute("data-orig-color");
+      if(saved) b.style.background = "";
+      b.style.color = "";
+      var ch = b.querySelector(".chevron");
+      if(ch) ch.textContent = "▼";
+    });
+  }
+
+  if(!isOpen){
+    body.classList.add("open");
+    btn.classList.add("open");
+    btn.style.background = color;
+    btn.style.color = "#FAFAF7";
+    var ch = btn.querySelector(".chevron");
+    if(ch) ch.textContent = "▲";
+  }
+}
+
+// ── MODULE RENDERERS ─────────────────────────────────────────────────────
+function renderModule1(mod){
+  var html = insightBox(mod.insight);
+  mod.sections.forEach(function(s, i){
+    var bodyId = "acc-pestel-"+i;
+    html += "<div class=\"card\">"
+      +"<button class=\"section-btn\" onclick=\"toggleAccordion(this,'"+bodyId+"','"+s.color+"')\">"
+      +"<span>"+esc(s.label)+"</span>"
+      +"<div class=\"section-btn-right\">"+badge(s.impact, s.color, true)+"<span class=\"chevron\">▼</span></div>"
+      +"</button>"
+      +"<div class=\"accordion-body\" id=\""+bodyId+"\">"
+      +"<div style=\"display:flex;gap:8px;margin-bottom:14px\">"+badge("Tendência: "+s.trend, s.color, true)+"</div>"
+      +"<ul>"+s.items.map(function(it){ return "<li>"+esc(it)+"</li>"; }).join("")+"</ul>"
+      +implicationBox(s.implication, s.color)
+      +"</div></div>";
+  });
+  return html;
+}
+
+function renderModule2(mod){
+  var html = insightBox(mod.insight);
+  mod.forces.forEach(function(f){
+    html += "<div class=\"card\"><div class=\"force-card\">"
+      +"<div class=\"force-header\">"
+      +"<div class=\"force-name-wrap\"><span class=\"force-icon\">"+f.icon+"</span><span class=\"force-name\">"+esc(f.name)+"</span></div>"
+      +badge(f.level, f.levelColor, false)
+      +"</div>"
+      +"<p class=\"force-analysis\">"+esc(f.analysis)+"</p>"
+      +strategyBox("Estratégia:", f.strategic)
+      +"</div></div>";
+  });
+  return html;
+}
+
+function renderModule3(mod){
+  var html = insightBox(mod.insight);
+  html += "<div class=\"swot-grid\">";
+  mod.quadrants.forEach(function(q){
+    html += "<div class=\"swot-quad\" style=\"background:"+q.bg+";border:2px solid "+q.color+"55\">"
+      +"<div class=\"swot-quad-header\"><span>"+q.icon+"</span>"
+      +"<span class=\"swot-quad-title\" style=\"color:"+q.color+"\">"+esc(q.title)+"</span></div>"
+      +"<ul>"+q.items.map(function(it){ return "<li>"+esc(it)+"</li>"; }).join("")+"</ul>"
+      +"</div>";
+  });
+  html += "</div>";
+  html += "<p class=\"cross-title\">🔀 Matriz de Cruzamento Estratégico</p>";
+  mod.cross.forEach(function(c){
+    html += "<div class=\"cross-item\" style=\"border:1px solid "+c.color+"33;border-left:4px solid "+c.color+"\">"
+      +"<div class=\"cross-item-title\" style=\"color:"+c.color+"\">"+esc(c.type)+"</div>"
+      +"<ul>"+c.strategies.map(function(s){ return "<li>"+esc(s)+"</li>"; }).join("")+"</ul>"
+      +"</div>";
+  });
+  return html;
+}
+
+function renderModule4(mod){
+  var typeColor = {Funcional:C.verde, Emocional:C.ambar, Social:C.dourado};
+  var html = insightBox(mod.insight);
+  mod.jobs.forEach(function(j){
+    var tc = typeColor[j.type] || C.verde;
+    html += "<div class=\"card\"><div class=\"jtbd-card\">"
+      +"<div class=\"jtbd-header\">"
+      +"<span class=\"jtbd-emoji\">"+j.icon+"</span>"
+      +"<div>"+badge(j.type, tc, true)+"<div class=\"jtbd-job\">"+esc(j.job)+"</div></div>"
+      +"</div>"
+      +"<p class=\"jtbd-desc\">"+esc(j.description)+"</p>"
+      +"<div class=\"how-box\"><span class=\"how-label\">Como o Maná se posiciona: </span><span class=\"how-text\">"+esc(j.how)+"</span></div>"
+      +"</div></div>";
+  });
+  return html;
+}
+
+function renderModule5(mod){
+  var html = insightBox(mod.insight);
+  mod.sections.forEach(function(s){
+    var cls = s.highlight ? "pos-card highlight" : "pos-card normal";
+    html += "<div class=\""+cls+"\">"
+      +"<div class=\"pos-card-header\"><span>"+s.icon+"</span><span class=\"pos-card-title\">"+esc(s.title)+"</span></div>"
+      +"<div class=\"pos-card-text\">"+esc(s.content)+"</div>"
+      +"</div>";
+  });
+  return html;
+}
+
+function renderModule6(mod){
+  var html = insightBox(mod.insight);
+  mod.pillars.forEach(function(p, i){
+    var bodyId = "acc-pillar-"+i;
+    html += "<div class=\"card\">"
+      +"<button class=\"section-btn\" onclick=\"toggleAccordion(this,'"+bodyId+"','"+p.color+"')\">"
+      +"<span>"+p.icon+" "+esc(p.title)+"</span>"
+      +"<div class=\"section-btn-right\"><span class=\"chevron\">▼</span></div>"
+      +"</button>"
+      +"<div class=\"pillar-body\" id=\""+bodyId+"\">"
+      +p.points.map(function(pt){ return "<div class=\"pillar-point\">"+esc(pt)+"</div>"; }).join("")
+      +"</div></div>";
+  });
+  return html;
+}
+
+function renderModule7(mod){
+  var html = insightBox(mod.insight);
+  mod.phases.forEach(function(ph){
+    html += "<div style=\"margin-bottom:28px\">"
+      +"<div class=\"phase-header\" style=\"background:"+ph.color+"\">"
+      +"<div class=\"phase-label\">"+esc(ph.label)+"</div>"
+      +"<div class=\"phase-subtitle\">"+esc(ph.subtitle)+"</div>"
+      +"</div>"
+      +"<div class=\"phase-body\" style=\"border:1px solid "+ph.color+"44\">"
+      +ph.actions.map(function(a){
+        return "<div class=\"phase-action\">"
+          +"<div class=\"phase-action-text\">"+esc(a.action)+"</div>"
+          +"<div class=\"phase-tags\">"
+          +"<span class=\"tag tag-goal\">🎯 "+esc(a.goal)+"</span>"
+          +"<span class=\"tag tag-channel\">📡 "+esc(a.channel)+"</span>"
+          +"<span class=\"tag tag-resp\">👤 "+esc(a.resp)+"</span>"
+          +"</div>"
+          +"<div class=\"phase-metric\">📊 Métrica: "+esc(a.metric)+"</div>"
+          +"</div>";
+      }).join("")
+      +"</div></div>";
+  });
+  return html;
+}
+
+function renderModule8(mod){
+  var html = insightBox(mod.insight);
+  mod.categories.forEach(function(cat){
+    html += "<div class=\"metrics-cat-title\"><span>"+cat.icon+"</span>"
+      +"<span class=\"metrics-cat-label\" style=\"color:"+cat.color+"\">"+esc(cat.title)+"</span></div>"
+      +"<div class=\"metrics-table\">"
+      +"<div class=\"metrics-thead\" style=\"background:"+cat.color+"\">"
+      +"<span>Métrica</span><span>Meta</span><span>Atual</span><span>Frequência</span><span>Responsável</span>"
+      +"</div>"
+      +cat.metrics.map(function(m){
+        return "<div class=\"metrics-row\">"
+          +"<span class=\"m-name\">"+esc(m.name)+"</span>"
+          +"<span class=\"m-target\">"+esc(m.target)+"</span>"
+          +"<span class=\"m-current\">"+esc(m.current)+"</span>"
+          +"<span class=\"m-freq\">"+esc(m.frequency)+"</span>"
+          +"<span class=\"m-owner\">"+esc(m.owner)+"</span>"
+          +"</div>";
+      }).join("")
+      +"</div>";
+  });
+  return html;
+}
+
+function renderModule9(mod){
+  var html = insightBox(mod.insight);
+  mod.personas.forEach(function(p){
+    html += "<div class=\"persona-card\">"
+      +"<div class=\"persona-header\" style=\"background:linear-gradient(135deg,"+p.color+","+p.color+"cc)\">"
+      +"<div class=\"persona-avatar\">"+p.avatar+"</div>"
+      +"<div>"
+      +"<div class=\"persona-role\">"+esc(p.role)+"</div>"
+      +"<div class=\"persona-name\">"+esc(p.name)+"</div>"
+      +"<div class=\"persona-meta\">"+esc(p.age)+" · "+esc(p.city)+" · "+esc(p.status)+"</div>"
+      +"</div></div>"
+      +"<div class=\"persona-body\">"
+      +"<div class=\"persona-info-grid\">"
+      +[["Profissão",p.job],["Renda",p.income],["Estilo",p.style],["Rotina de compras",p.routine]].map(function(pair){
+        return "<div class=\"persona-info-item\">"
+          +"<div class=\"persona-info-label\" style=\"color:"+p.color+"\">"+esc(pair[0])+"</div>"
+          +"<div class=\"persona-info-val\">"+esc(pair[1])+"</div>"
+          +"</div>";
+      }).join("")
+      +"</div>"
+      +"<div class=\"persona-section-title\" style=\"color:"+p.color+"\">O que valoriza</div>"
+      +"<div class=\"persona-values\">"
+      +p.values.map(function(v){
+        return "<span class=\"badge badge-pill\" style=\"background:"+p.color+"15;color:"+p.color+";border:1px solid "+p.color+"33\">"+esc(v)+"</span>";
+      }).join("")
+      +"</div>"
+      +"<div class=\"persona-frustrations\">"
+      +"<div class=\"persona-section-title\" style=\"color:#7B1D1D\">Frustrações</div>"
+      +"<ul>"+p.frustrations.map(function(f){ return "<li>"+esc(f)+"</li>"; }).join("")+"</ul>"
+      +"</div>"
+      +"<div class=\"persona-quote-box\" style=\"background:"+C.ambar+"12;border:1px solid "+C.ambar+"44\">"
+      +"<div class=\"persona-quote-label\">Frase que define</div>"
+      +"<div class=\"persona-quote-text\">"+esc(p.quote)+"</div>"
+      +"</div>"
+      +"<div class=\"jtbd-grid\">"
+      +[["Funcional",p.jtbd.functional,"🛒"],["Emocional",p.jtbd.emotional,"❤️"],["Social",p.jtbd.social,"👑"]].map(function(t){
+        return "<div class=\"jtbd-mini\" style=\"background:"+p.color+"0a;border:1px solid "+p.color+"22\">"
+          +"<div class=\"jtbd-mini-icon\">"+t[2]+"</div>"
+          +"<div class=\"jtbd-mini-label\" style=\"color:"+p.color+"\">Job "+esc(t[0])+"</div>"
+          +"<div class=\"jtbd-mini-val\">"+esc(t[1])+"</div>"
+          +"</div>";
+      }).join("")
+      +"</div>"
+      +"</div></div>";
+  });
+  html += "<div class=\"synthesis-box\">"
+    +"<div class=\"synthesis-title\">🔍 Síntese Estratégica</div>"
+    +mod.synthesis.map(function(s){
+      return "<div class=\"synthesis-item\">"
+        +"<div class=\"synthesis-item-title\">"+s.icon+" "+esc(s.title)+"</div>"
+        +"<p class=\"synthesis-item-text\">"+esc(s.content)+"</p>"
+        +"</div>";
+    }).join("")
+    +"</div>";
+  return html;
+}
+
+var renderers = [null, renderModule1, renderModule2, renderModule3, renderModule4, renderModule5, renderModule6, renderModule7, renderModule8, renderModule9];
+
+function setModule(id){
+  document.querySelectorAll(".nav-btn").forEach(function(b){
+    b.classList.toggle("active", +b.dataset.mod === id);
+  });
+  var m = modules.find(function(m){ return m.id === id; });
+  document.getElementById("module-title").textContent = m.icon+" Módulo "+id+" — "+m.title;
+  document.getElementById("module-content").innerHTML = renderers[id](data[id]);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+// Init
+setModule(1);
+</script>
+</body>
+</html>
